@@ -10,9 +10,7 @@ const s3Service = {
 
 		const { bucket } = await settingService.query(c);
 
-		let obj = { Bucket: bucket, Key: key, Body: content,
-			CacheControl: metadata.cacheControl
-		}
+		let obj = { Bucket: bucket, Key: key, Body: content }
 
 		if (metadata.cacheControl) {
 			obj.CacheControl = metadata.cacheControl
@@ -83,13 +81,16 @@ const s3Service = {
 			Key: key
 		}));
 
-		return new Response(result.Body, {
-			headers: {
-				'Content-Type': result.ContentType || 'application/octet-stream',
-				'Content-Disposition': result.ContentDisposition || null,
-				'Cache-Control': result.CacheControl || null
-			}
-		});
+		const headers = {
+			'Content-Type': result.ContentType || 'application/octet-stream',
+		};
+		if (result.ContentDisposition) {
+			headers['Content-Disposition'] = result.ContentDisposition;
+		}
+		if (result.CacheControl) {
+			headers['Cache-Control'] = result.CacheControl;
+		}
+		return new Response(result.Body, { headers });
 	},
 
 
