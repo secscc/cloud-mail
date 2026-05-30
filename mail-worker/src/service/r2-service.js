@@ -26,15 +26,11 @@ const r2Service = {
 
 		if (storageType === 'KV') {
 			await kvObjService.putObj(c, key, content, metadata);
-		}
-
-		if (storageType === 'R2') {
+		} else if (storageType === 'R2') {
 			await c.env.r2.put(key, content, {
 				httpMetadata: { ...metadata }
 			});
-		}
-
-		if (storageType === 'S3') {
+		} else if (storageType === 'S3') {
 			await s3Service.putObj(c, key, content, metadata);
 		}
 
@@ -45,15 +41,13 @@ const r2Service = {
 
 		if (storageType === 'KV') {
 			return await kvObjService.getObj(c, key);
-		}
-
-		if (storageType === 'R2') {
+		} else if (storageType === 'R2') {
 			return await c.env.r2.get(key);
-		}
-
-		if (storageType === 'S3') {
+		} else if (storageType === 'S3') {
 			return await s3Service.getObj(c, key);
 		}
+
+		return null;
 	},
 
 	async delete(c, key) {
@@ -62,13 +56,9 @@ const r2Service = {
 
 		if (storageType === 'KV') {
 			await kvObjService.deleteObj(c, key);
-		}
-
-		if (storageType === 'R2') {
+		} else if (storageType === 'R2') {
 			await c.env.r2.delete(key);
-		}
-
-		if (storageType === 'S3'){
+		} else if (storageType === 'S3') {
 			await s3Service.deleteObj(c, key);
 		}
 

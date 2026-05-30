@@ -6,7 +6,7 @@ const domainUtils = {
 		}
 
 		if (!domain.startsWith('http')) {
-			return 'https://' + domain
+			domain = 'https://' + domain
 		}
 
 		if (domain.endsWith("/")) {
